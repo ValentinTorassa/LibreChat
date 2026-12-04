@@ -29,7 +29,7 @@ const mockAsk = jest.fn();
 // Production keeps `t` stable between language changes; the global test double does not.
 jest.mock('react-i18next', () => {
   const actual = jest.requireActual<typeof import('react-i18next')>('react-i18next');
-  const t = (key: TranslationKeys, options?: import('i18next').TOptions) =>
+  const t = (key: TranslationKeys, options: import('i18next').TOptions = {}) =>
     jest.requireActual<typeof import('~/locales/i18n')>('~/locales/i18n').default.t(key, options);
   return {
     ...actual,
